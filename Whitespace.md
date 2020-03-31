@@ -54,7 +54,7 @@ specifically to `<code>`. E.g. ``(` foo `)`` in Markdown renders as
 This might be unintended even in the current code, as `rules.code` in
 `commonmark-rules.js` actually invokes `trim()` when testing on emptiness,
 which either just resembles the letter of CommonMark spec, or it also
-suggest that untrimmed content is expected. \[DO-NOT-COLLAPSE-CODE-WS\]
+suggest that untrimmed content is expected. **\[DO-NOT-COLLAPSE-CODE-WS\]**
 
 #### Cases 4-6: Unexpected and Misfmormatting vulnerability
 
@@ -65,13 +65,13 @@ whitespace. But HTML whitespace collapsing works only with ASCII whitespace.
 Suppose `~` means a non-breaking space (HTML `&nbsp;`, unicode `\u00A0`).
 The current behavior has three issues:
 - Replacing Unicode whitespace with ASCII is not expected by users,
-  e.g. `Law §~<b>1782</b>` should not break after `§`. \[RESPECT-ORIGINAL-WS\]
+  e.g. `Law §~<b>1782</b>` should not break after `§`. **\[RESPECT-ORIGINAL-WS\]**
 - Without extra escaping, replacing Unicode whitespace can produce false
   formatting. E.g. `<p>~1. foo</p>` `<p>1.~<b>foo</b></p>` and both produces
-  ordered lists, which were not on the input. \[RESPECT-ORIGINAL-WS\]
+  ordered lists, which were not on the input. **\[RESPECT-ORIGINAL-WS\]**
 - Users do not expect ASCII and nonASCII whitespace to be merged, e.g.
   `always add <b>~km</b> as the distance unit` should not collapse in
-  a single space after `add`. \[DO-NOT-COLLAPSE-MIXED-WS\]
+  a single space after `add`. **\[DO-NOT-COLLAPSE-MIXED-WS\]**
 - Some users might expect unicode whitespace to be kept wihin emphasis
   elements, e.g. `Law §<b>~1782</b>`, which is achievable by using HTML
   entities Markdown. But this is can be considered
@@ -83,18 +83,18 @@ The current behavior has three issues:
 
 Case 7 adds extra issue of broken formating on top of the previous issue.
 This is partially due to an implementation detail of how it is decided
-when the content should be `trim()`med. ~~\[TRIM-REGARDLESS-OF-WS-DETECTION]\~~
+when the content should be `trim()`med. ~~\[TRIM-REGARDLESS-OF-WS-DETECTION\]~~
 
 The issue would also occured if HTML whitespace was not collapsed. But
 it is actually collapsed and the enabler of this issue is the mentioned
-\[DO-NOT-COLLAPSE-MIXED-WS\].
+**\[DO-NOT-COLLAPSE-MIXED-WS\]**.
 
 ### Changes Made
 
 #### Unicode Whitespace Treatment
 
-Successful completion of \[RESPECT-ORIGINAL-WS\] and
-\[DO-NOT-COLLAPSE-MIXED-WS\] leads to the following results.
+Successful completion of **\[RESPECT-ORIGINAL-WS\]** and
+**\[DO-NOT-COLLAPSE-MIXED-WS\]** leads to the following results.
 Same as above, `·` represents `\u00A0` and `&nbsp;`.
 
 | #          | Name                                                       | Input             | Output       |
@@ -110,7 +110,7 @@ Same as above, `·` represents `\u00A0` and `&nbsp;`.
 
 #### Inline Code Whitespace
 
-\[DO-NOT-COLLAPSE-CODE-WS\] is slightly more tricky to describe as it has
+**\[DO-NOT-COLLAPSE-CODE-WS\]** is slightly more tricky to describe as it has
 a few precondidions:
 - It is only meaningful when `<code>` element is treated as a preformatted
   inline element (like in GitLab, TODO:GITLAB_SOURCE).
