@@ -113,7 +113,7 @@ Same as above, `·` represents `\u00A0` and `&nbsp;`.
 **\[DO-NOT-COLLAPSE-CODE-WS\]** is slightly more tricky to describe as it has
 a few precondidions:
 - It is only meaningful when `<code>` element is treated as a preformatted
-  inline element (like in GitLab, TODO:GITLAB_SOURCE).
+  inline element (like in GitLab).
   See [this issue](https://github.com/lucthev/collapse-whitespace/issues/16)
   at the `collapse-whitespace` project and
   [its fix](https://github.com/lucthev/collapse-whitespace/pull/17).
@@ -132,3 +132,6 @@ to the following results when `preformattedCode` setting is enabled:
 | `An <code>    indented code line</code>` | `` An `    indented code line` `` |
 | `(<code> foo </code>)`                   | ``(`  foo  `)``                   |
 | `(<i> <code> bar </code> </i>)`          | ``(  _`  bar  `_  )``             |
+
+See the behavior in GitLab:
+[[images/gitlab-inline-code-span.png]]
